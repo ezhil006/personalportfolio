@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Inspiration &amp; Concept - Liceria &amp; Co.</title>
+<!-- Load Tailwind CSS v3 with forms and container-queries plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- BEGIN: Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;family=Dancing+Script:wght@700&amp;display=swap" rel="stylesheet">
+<!-- END: Google Fonts -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandDark: '#0a0807',
+            brandRed: '#e52d27',
+            brandGray: '#1a1817'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            script: ['"Dancing Script"', 'cursive'],
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-typography">
+    /* Large display font for 'Inspiration' */
+    .hero-title-main {
+      font-size: clamp(4rem, 10vw, 8rem);
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      font-weight: 900;
+    }
+    /* Script font for '& Concept' */
+    .hero-title-sub {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(3rem, 8vw, 7rem);
+      color: #e52d27; /* Matching the red tone in image */
+      transform: translateY(-25%) translateX(10%);
+      z-index: 10;
+    }
+  </style>
+<style data-purpose="layout-adjustments">
+    /* Ensure the main container occupies full viewport height */
+    main {
+      min-height: calc(100vh - 80px);
+    }
+    /* Specific positioning for the overlap */
+    .text-overlay-container {
+      position: relative;
+    }
+    /* Darkening the image slightly if needed to match the mood */
+    .hero-image {
+      object-fit: cover;
+      object-position: center top;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body class="bg-brandDark text-white font-sans antialiased">
+<!-- BEGIN: MainHeader -->
+<header class="w-full px-8 py-6 flex items-center justify-between" data-purpose="navigation-bar">
+<div class="text-xl font-bold tracking-tight">Liceria &amp; Co.</div>
+<nav class="hidden md:flex space-x-12 text-sm font-medium text-gray-400">
+<a class="hover:text-white transition-colors" href="#">Home</a>
+<a class="text-white" href="#">About</a>
+<a class="hover:text-white transition-colors" href="#">Overview</a>
+<a class="hover:text-white transition-colors" href="#">Contact</a>
+</nav>
+<div class="flex items-center">
+<div class="border border-gray-600 rounded-full px-4 py-1 flex items-center space-x-3">
+<span class="italic text-sm text-gray-300">Autumn 2025</span>
+<svg class="h-4 w-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: HeroSection -->
+<main class="relative flex flex-col lg:flex-row items-stretch" data-purpose="main-content">
+<!-- Left Content Side -->
+<section class="flex-1 flex flex-col justify-center px-8 lg:px-20 py-12 lg:py-0 z-20">
+<!-- Typography Overlap Block -->
+<div class="text-overlay-container mb-8">
+<h1 class="hero-title-main text-white uppercase">
+          Inspiration
+        </h1>
+<div class="hero-title-sub">
+          &amp; Concept
+        </div>
+</div>
+<!-- Description Block -->
+<div class="max-w-xl bg-brandGray/40 backdrop-blur-sm p-8 lg:p-10 border-l border-brandRed/20" data-purpose="content-block">
+<p class="text-gray-300 leading-relaxed text-lg">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis rhoncus eget risus a pulvinar. Praesent venenatis sed tellus a maximus. Nam sem sapien, eleifend nec commodo et, consectetur vel enim. Ut ac lacinia sem. Donec sed blandit nulla, ac rhoncus ex. Etiam porttitor cursus lorem a semper. Sed luctus eros nunc, at mattis est ultrices ut. Donec nec ante ut quam ornare aliquam quis id magna.
+        </p>
+</div>
+</section>
+<!-- Right Image Side -->
+<section class="flex-1 min-h-[500px] lg:min-h-0" data-purpose="hero-image-container">
+<img alt="Black silk shirt close-up" class="hero-image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACtWOMnElLSK8wP2xi4qDqn0ObnmVEwDeNRLT9tk85_i3jc3_h8OJ73L5UWDMWk6Zpb9uZdoCNa2O_o7QF30gJ4G4gQ-f2dCgEB7KpW3A0_eFxAftWkd9uWBbKHdpNjz4iBj13IEluB5-BGAO9uUxTSgOHvWHjoWsQ1qn6SfnX_ZVDauupyxbH3TQOrywb4tjSFvi22vXdhWAkHfYvMvhgmcAcQpIXlFaKMqADxJizwvjCJkjxeEUAR_BE5auv2KxVHQ">
+</section>
+</main>
+<!-- END: HeroSection -->
+</body></html>
