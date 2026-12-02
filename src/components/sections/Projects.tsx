@@ -20,7 +20,7 @@ const GithubIcon = ({ size = 16 }: { size?: number }) => (
   </svg>
 );
 
-const CATEGORIES = ["All", "Full Stack", "Web App", "AI / Systems", "Research"];
+const CATEGORIES = ["All", "Software Development", "Web App", "AI / Systems", "Research"];
 
 /* Project-specific visual assets & editorial metadata */
 const projectMeta: Record<
@@ -39,7 +39,7 @@ const projectMeta: Record<
     image:
       "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?q=80&w=1200&auto=format&fit=crop",
     category: "ML • Agriculture",
-    filterCategory: "Full Stack",
+    filterCategory: "Software Development",
     problem:
       "Bridging the gap between regional farmers and wholesale buyers by providing real-time price predictions and route-optimized logistics.",
     tradeoffs:
@@ -145,7 +145,7 @@ function ProjectCard({ project, index }: ProjectCardProps) {
     image:
       "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop",
     category: "Engineering",
-    filterCategory: "Full Stack",
+    filterCategory: "Software Development",
     problem: project.description,
     tradeoffs: "Optimized for modularity, low memory footprint, and rapid responsive rendering.",
   };
@@ -428,7 +428,7 @@ export default function Projects() {
             </h2>
           </div>
 
-          {/* Filter Bar (All, Full Stack, Web App, AI / Systems, Research) */}
+          {/* Filter Bar (All, Software Development, Web App, AI / Systems, Research) */}
           <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
             <Filter className="w-4 h-4 text-[#A90E02] mr-2 shrink-0 hidden sm:block" />
             {CATEGORIES.map((cat) => {

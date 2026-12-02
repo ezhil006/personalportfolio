@@ -25,7 +25,7 @@ export const defaultPortfolioCards: BentoCardData[] = [
     color: "#1A1817",
     title: "Integrated AgriTech Platform",
     description: "AI-powered crop price prediction, logistics optimization, and direct farmer-consumer marketplace.",
-    label: "Full Stack • ML",
+    label: "Software Development • ML",
     image: "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?q=80&w=1200&auto=format&fit=crop",
     link: "#projects",
   },

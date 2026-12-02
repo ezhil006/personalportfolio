@@ -11,10 +11,10 @@ export const metadata: Metadata = {
     template: "%s | Ezhil Suvinarasu",
   },
   description:
-    "Ezhil Suvinarasu — Information Technology Student & Full Stack Developer specializing in AI-powered solutions, React, TypeScript, and Node.js.",
+    "Ezhil Suvinarasu — Information Technology Student & Software Developer specializing in AI-powered solutions, React, TypeScript, and Node.js.",
   keywords: [
     "Ezhil Suvinarasu",
-    "Full Stack Developer",
+    "Software Developer",
     "React",
     "TypeScript",
     "Next.js",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Ezhil Suvinarasu" }],
   openGraph: {
-    title: "Ezhil Suvinarasu | Full Stack Developer & AI Enthusiast",
+    title: "Ezhil Suvinarasu | Software Developer & AI Enthusiast",
     description: "Engineering intelligent software for real-world impact.",
     type: "website",
   },

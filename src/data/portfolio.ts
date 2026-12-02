@@ -6,10 +6,10 @@
 export const personalInfo = {
   name: "Ezhil Suvinarasu. A",
   shortName: "ESA",
-  title: "Information Technology Student & Full Stack Developer",
+  title: "Information Technology Student & Software Developer",
   subtitles: [
     "Information Technology Student",
-    "Full Stack Developer",
+    "Software Developer",
     "AI Enthusiast",
     "Problem Solver",
   ],
@@ -17,7 +17,7 @@ export const personalInfo = {
   location: "Coimbatore, Tamil Nadu, India",
   university: "Karpagam Institute of Technology",
   degree: "B.Tech Information Technology",
-  bio: `I'm a passionate Information Technology student at Karpagam Institute of Technology, Coimbatore, with a deep interest in building intelligent software solutions. I specialize in full-stack web development using React, TypeScript, and Node.js, and I'm enthusiastic about AI/ML applications that solve real-world problems. From hackathon MVPs to comprehensive web applications, I love turning ideas into polished digital experiences.`,
+  bio: `I'm a passionate Information Technology student at Karpagam Institute of Technology, Coimbatore, with a deep interest in building intelligent software solutions. I specialize in software development using React, TypeScript, and Node.js, and I'm enthusiastic about AI/ML applications that solve real-world problems. From hackathon MVPs to comprehensive web applications, I love turning ideas into polished digital experiences.`,
   available: true,
   socialLinks: {
     github: "https://github.com/ezhil006",
@@ -33,7 +33,7 @@ I am Ezhil Suvinarasu. A.
 Welcome to my digital universe.
 
 I'm an Information Technology Student,
-Full Stack Developer,
+Software Developer,
 AI Enthusiast,
 and Problem Solver.
 
@@ -88,7 +88,7 @@ export const projects = [
     githubUrl: "#",
     liveUrl: "#",
     status: "COMPLETED" as const,
-    category: "Full Stack",
+    category: "Software Development",
     features: [
       "AI-powered crop price prediction",
       "Direct farmer-consumer marketplace",
@@ -103,7 +103,7 @@ export const projects = [
     title: "Habit Tracker",
     slug: "habit-tracker",
     description:
-      "A full-stack web application for building and tracking daily habits with streak tracking, analytics, and a beautiful minimal UI.",
+      "A software web application for building and tracking daily habits with streak tracking, analytics, and a beautiful minimal UI.",
     technologies: ["React", "Vite", "TypeScript", "Tailwind CSS"],
     images: [],
     githubUrl: "#",
@@ -130,7 +130,7 @@ export const projects = [
     githubUrl: "#",
     liveUrl: "#",
     status: "IN_PROGRESS" as const,
-    category: "Full Stack",
+    category: "Software Development",
     features: [
       "Multi-role dashboard (Municipal, Citizen, Worker)",
       "Real-time waste collection tracking",
@@ -168,9 +168,9 @@ export const experience = [
     company: "Karpagam Institute of Technology",
     role: "B.Tech Information Technology Student",
     description:
-      "Pursuing Bachelor of Technology in Information Technology with focus on full-stack development, AI/ML, and software engineering.",
+      "Pursuing Bachelor of Technology in Information Technology with focus on software development, AI/ML, and system architecture.",
     achievements: [
-      "Built multiple full-stack web applications",
+      "Built multiple software and web applications",
       "Participated in hackathons with award-winning MVPs",
       "Published research on Network Virtualization at ICLTSET'26",
       "Developed AI-integrated solutions for real-world problems",

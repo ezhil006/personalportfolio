@@ -57,7 +57,7 @@ const timelineEntries: TimelineEntry[] = [
     description:
       "Focusing on Advanced Algorithms, Machine Learning, and Enterprise System Architecture.",
     bullets: [
-      "Specialization in Full Stack Development",
+      "Specialization in Software Development",
       "AI/ML research track",
       "Published research at ICLTSET'26",
     ],

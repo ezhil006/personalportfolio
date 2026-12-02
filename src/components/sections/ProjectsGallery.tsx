@@ -12,7 +12,7 @@ const GithubIcon = ({ size = 16 }: { size?: number }) => (
   </svg>
 );
 
-const CATEGORIES = ["All", "Full Stack", "Web App", "AI / Systems", "Research"];
+const CATEGORIES = ["All", "Software Development", "Web App", "AI / Systems", "Research"];
 
 export interface FullProjectDetail {
   id: string;
@@ -35,8 +35,8 @@ const detailedProjectsData: FullProjectDetail[] = [
     id: "agritech",
     title: "Integrated AgriTech Platform",
     description: "An AI-powered MVP architecture connecting farmers and consumers with real-time price predictions, logistics optimization, and direct marketplace capabilities.",
-    label: "Full Stack • ML",
-    category: "Full Stack",
+    label: "Software Development • ML",
+    category: "Software Development",
     image: "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?q=80&w=1200&auto=format&fit=crop",
     technologies: ["React", "TypeScript", "Node.js", "Python", "Machine Learning", "REST APIs"],
     features: [
@@ -55,7 +55,7 @@ const detailedProjectsData: FullProjectDetail[] = [
   {
     id: "habittracker",
     title: "Habit Tracker Engine",
-    description: "A full-stack web application for building and tracking daily routines with streak analytics, gamified progress, and a ultra-minimal dark UI.",
+    description: "A software web application for building and tracking daily routines with streak analytics, gamified progress, and a ultra-minimal dark UI.",
     label: "Web App • Productivity",
     category: "Web App",
     image: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?q=80&w=1200&auto=format&fit=crop",
@@ -119,7 +119,7 @@ const detailedProjectsData: FullProjectDetail[] = [
     title: "High-Performance API Architectures",
     description: "Clean RESTful & WebSocket API architectures built for high concurrency, microsecond query caching, and fault-tolerant microservice communication.",
     label: "Systems Architecture",
-    category: "Full Stack",
+    category: "Software Development",
     image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop",
     technologies: ["Node.js", "TypeScript", "Express", "PostgreSQL", "Redis", "Docker"],
     features: [
@@ -148,7 +148,7 @@ const detailedProjectsData: FullProjectDetail[] = [
       "Clean zero-dependency components",
       "Comprehensive API documentation and examples",
     ],
-    problem: "Creating reusable, high-reliability software packages to accelerate front-end and full-stack development workflows.",
+    problem: "Creating reusable, high-reliability software packages to accelerate front-end and software development workflows.",
     tradeoffs: "Kept external dependencies to zero to minimize bundle footprint and avoid supply-chain vulnerability risks.",
     githubUrl: "https://github.com/ezhilsuvinarasu",
     liveUrl: "https://github.com/ezhilsuvinarasu",

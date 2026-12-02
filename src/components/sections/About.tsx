@@ -34,7 +34,7 @@ const bentoItems = [
     labelColor: "text-[#FFFBD4]",
     title: "Machine Learning",
     description:
-      "Specializing in Full Stack Development with a focus on integrating ML for predictive analytics and real-world automation.",
+      "Specializing in Software Development with a focus on integrating ML for predictive analytics and real-world automation.",
     tag: "TensorFlow • PyTorch",
     colSpan: "md:col-span-1",
     accent: "#FFFBD4",

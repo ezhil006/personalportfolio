@@ -15,7 +15,7 @@ import { skills } from "@/data/portfolio";
 const SKILL_DOMAINS = [
   "All",
   "Languages & Core",
-  "Full-Stack / Web",
+  "Software Development",
   "Systems & Networks",
   "Architecture & DevOps",
 ];
@@ -38,7 +38,7 @@ const domainMeta: Record<
     optimizations: "Zero-cost abstractions, Cache-aligned structs, Sub-millisecond execution loops",
     tools: ["C Programming", "TypeScript", "Java", "Python", "SQL"],
   },
-  "Full-Stack / Web": {
+  "Software Development": {
     icon: Layers,
     accent: "#FFFBD4",
     protocols: "HTTP/2, WebSockets, REST, GraphQL, Server-Sent Events (SSE)",
@@ -327,7 +327,7 @@ export default function Skills() {
   /* Group skills into domains */
   const domainGroups: Record<string, typeof skills> = {
     "Languages & Core": skills.filter((s) => s.category === "Programming" || s.category === "Core CS"),
-    "Full-Stack / Web": skills.filter((s) => s.category === "Frontend" || s.category === "Backend"),
+    "Software Development": skills.filter((s) => s.category === "Frontend" || s.category === "Backend"),
     "Systems & Networks": skills.filter((s) => s.category === "Core CS" || s.category === "Backend"),
     "Architecture & DevOps": skills.filter((s) => s.category === "Tools" || s.category === "AI/ML"),
   };

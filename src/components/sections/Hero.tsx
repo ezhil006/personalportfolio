@@ -133,7 +133,7 @@ export default function Hero() {
                 BUILDING SCALABLE
               </h1>
               <span className="font-script-accent text-[#FF2D2D] text-6xl sm:text-7xl md:text-8xl lg:text-9xl -mt-4 sm:-mt-6 tracking-wide transform -rotate-1 drop-shadow-[0_0_35px_rgba(255,45,45,0.7)] font-bold">
-                Full-Stack &amp; Systems
+                Software &amp; Systems
               </span>
             </motion.div>
 
@@ -142,7 +142,7 @@ export default function Hero() {
               {...springReveal}
               className="text-[#D4D0CD] text-body-lg max-w-[600px] leading-[1.65] font-editorial-body"
             >
-              Passionate Information Technology student and full-stack software engineer specializing in high-performance web applications, clean API architectures, and digital solutions. Focused on writing clean, production-ready code with measurable impact.
+              Passionate Information Technology student and software developer specializing in high-performance web applications, clean API architectures, and digital solutions. Focused on writing clean, production-ready code with measurable impact.
             </motion.p>
 
             {/* Action HUD & Professional Dock */}
@@ -239,7 +239,7 @@ export default function Hero() {
                 <div className="flex items-center justify-between mb-1.5">
                   <div className="flex items-center gap-1.5 font-mono-label text-xs text-white font-bold uppercase tracking-wider">
                     <Sparkles size={14} className="text-[#FF2D2D] animate-pulse" />
-                    <span>FULL-STACK ENGINE</span>
+                    <span>SOFTWARE ENGINE</span>
                   </div>
                   <span className="font-mono-label text-[10px] text-[#FF2D2D] font-semibold tracking-wider">
                     REG: 721225ITDA12
