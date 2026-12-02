@@ -152,7 +152,8 @@ export default function Hero() {
             >
               {/* Primary CTA: Solid Crimson Button */}
               <a
-                href="#contact"
+                href="/Ezhil_Suvinarasu_Resume.pdf"
+                download="Ezhil_Suvinarasu_Resume.pdf"
                 className="group relative inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-[#A90E02] text-white font-bold text-base shadow-[0_0_30px_rgba(169,14,2,0.5)] hover:shadow-[0_0_45px_rgba(255,45,45,0.85)] hover:bg-[#FF2D2D] transition-all duration-300 active:scale-95 overflow-hidden"
               >
                 <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/25 to-transparent pointer-events-none" />
