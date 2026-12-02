@@ -1,0 +1,24 @@
+# Dependencies & build output
+node_modules
+.next
+out
+build
+
+# Environment & local Vercel state
+.env*
+.vercel
+*.tsbuildinfo
+
+# Version control & logs
+.git
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Local design & agent reference files (not needed at runtime)
+stitch_screens
+DESIGN.md
+AGENTS.md
+CLAUDE.md
+DEPLOYMENT.md
