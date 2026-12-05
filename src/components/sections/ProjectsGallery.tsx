@@ -191,9 +191,19 @@ export default function ProjectsGallery() {
     <section id="projects" className="py-24 md:py-36 bg-[#0E0D0C] relative overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+        <motion.div
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12"
+          initial={{ opacity: 0, y: 28, scale: 0.94 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 1.15, ease: [0.16, 1, 0.3, 1] }}
+        >
           <div>
-            <h2
+            <motion.h2
+              initial={{ opacity: 0, y: 24, scale: 0.94 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
               className="text-5xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight font-display-heavy uppercase"
               style={{ fontFamily: "Syne, sans-serif" }}
             >
@@ -204,10 +214,16 @@ export default function ProjectsGallery() {
               >
                 Works
               </span>
-            </h2>
-            <p className="text-[#D4D0CD] text-body-md max-w-xl mt-3 font-editorial-body">
+            </motion.h2>
+            <motion.p
+              initial={{ opacity: 0, y: 24, scale: 0.95 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 1.15, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+              className="text-[#D4D0CD] text-body-md max-w-xl mt-3 font-editorial-body"
+            >
               Interactive Engineering Showcase &amp; Architectural Systems
-            </p>
+            </motion.p>
           </div>
 
           {/* Category Filter Pills */}
@@ -230,22 +246,29 @@ export default function ProjectsGallery() {
               );
             })}
           </div>
-        </div>
+        </motion.div>
 
         {/* MagicBento Grid Component with ALL Original Effects & Animations Preserved */}
-        <MagicBento
-          textAutoHide={true}
-          enableStars={true}
-          enableSpotlight={true}
-          enableBorderGlow={true}
-          enableTilt={true}
-          enableMagnetism={true}
-          clickEffect={true}
-          spotlightRadius={300}
-          particleCount={12}
-          glowColor="255, 45, 45"
-          cards={bentoCards}
-        />
+        <motion.div
+          initial={{ opacity: 0, y: 32, scale: 0.96 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <MagicBento
+            textAutoHide={true}
+            enableStars={true}
+            enableSpotlight={true}
+            enableBorderGlow={true}
+            enableTilt={true}
+            enableMagnetism={true}
+            clickEffect={true}
+            spotlightRadius={300}
+            particleCount={12}
+            glowColor="255, 45, 45"
+            cards={bentoCards}
+          />
+        </motion.div>
       </div>
 
       {/* Interactive Dynamic Project Detail Modal */}

@@ -23,19 +23,37 @@ export const snapSpring: Transition = {
 
 /** Smooth ease-out for section reveals */
 export const smoothReveal: Transition = {
-  duration: 0.7,
+  duration: 1.05,
+  ease: [0.16, 1, 0.3, 1],
+};
+
+/** Slow pop-up ease for typography & editorial headings */
+export const slowTextReveal: Transition = {
+  duration: 1.15,
   ease: [0.16, 1, 0.3, 1],
 };
 
 /* ─── Fade + Slide Variants ───────────────────────────────── */
 
-/** Fade in from below — standard section reveal */
+/** Fade in from below with subtle scale — standard section reveal */
 export const fadeUpVariant: Variants = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { opacity: 0, y: 32, scale: 0.96 },
   visible: {
     opacity: 1,
     y: 0,
+    scale: 1,
     transition: smoothReveal,
+  },
+};
+
+/** Slow pop-up reveal for headings, labels, and body copy */
+export const textPopUpVariant: Variants = {
+  hidden: { opacity: 0, y: 28, scale: 0.94 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: slowTextReveal,
   },
 };
 
@@ -81,8 +99,8 @@ export const staggerContainer: Variants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.1,
+      staggerChildren: 0.16,
+      delayChildren: 0.12,
     },
   },
 };
@@ -92,8 +110,8 @@ export const heroStaggerContainer: Variants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.2,
+      staggerChildren: 0.18,
+      delayChildren: 0.15,
     },
   },
 };
@@ -113,11 +131,12 @@ export const fastStaggerContainer: Variants = {
 
 /** Mask reveal from bottom — text lines */
 export const textRevealVariant: Variants = {
-  hidden: { y: 40, opacity: 0 },
+  hidden: { y: 32, opacity: 0, scale: 0.94 },
   visible: {
     y: 0,
     opacity: 1,
-    transition: springTransition,
+    scale: 1,
+    transition: slowTextReveal,
   },
 };
 
@@ -139,7 +158,7 @@ export const cardHoverVariant: Variants = {
 /** Consistent whileInView viewport settings */
 export const scrollViewport = {
   once: true,
-  amount: 0.2,
+  amount: 0.15,
 } as const;
 
 /* ─── Modal Variants ──────────────────────────────────────── */

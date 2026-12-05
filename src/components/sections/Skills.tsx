@@ -1,16 +1,16 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import {
-  motion,
-  AnimatePresence,
-  useMotionValue,
-  useSpring,
-  useTransform,
-} from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, ChevronDown, Cpu, Network, Layers, Terminal } from "lucide-react";
 import Lenis from "lenis";
 import { skills } from "@/data/portfolio";
+import UnoSkillCard from "@/components/ui/UnoSkillCard";
+import {
+  staggerContainer,
+  textPopUpVariant,
+  scrollViewport,
+} from "@/lib/animations";
 
 const SKILL_DOMAINS = [
   "All",
@@ -77,6 +77,13 @@ function SkillSkeletonCard() {
   );
 }
 
+const DOMAIN_UNO_VARIANT: Record<string, "reverse" | "skip"> = {
+  "Languages & Core": "reverse",
+  "Software Development": "skip",
+  "Systems & Networks": "reverse",
+  "Architecture & DevOps": "skip",
+};
+
 interface SkillNodeCardProps {
   domain: string;
   domainSkills: typeof skills;
@@ -85,35 +92,6 @@ interface SkillNodeCardProps {
 
 function SkillNodeCard({ domain, domainSkills, index }: SkillNodeCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
-  const cardRef = useRef<HTMLDivElement>(null);
-
-  /* 3D Cursor-Tracking Perspective Tilt (capped at ±6°) */
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [6, -6]), {
-    stiffness: 280,
-    damping: 22,
-  });
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-6, 6]), {
-    stiffness: 280,
-    damping: 22,
-  });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    mouseX.set(x);
-    mouseY.set(y);
-  };
-
-  const handleMouseLeave = () => {
-    mouseX.set(0);
-    mouseY.set(0);
-    setIsHovered(false);
-  };
 
   const meta = domainMeta[domain] || {
     icon: Terminal,
@@ -124,49 +102,29 @@ function SkillNodeCard({ domain, domainSkills, index }: SkillNodeCardProps) {
   };
 
   const IconComponent = meta.icon;
+  const unoVariant = DOMAIN_UNO_VARIANT[domain] ?? (index % 2 === 0 ? "reverse" : "skip");
 
   return (
     <motion.div
       layout
-      ref={cardRef}
-      className={`group relative bg-[#221B1B] border transition-all duration-500 rounded-none overflow-hidden ${
-        isHovered
-          ? "border-[#A90E02]/60 shadow-[0_20px_50px_rgba(169,14,2,0.18)]"
-          : "border-white/10 shadow-2xl"
-      }`}
-      style={{
-        perspective: 1000,
-        rotateX,
-        rotateY,
-        transformStyle: "preserve-3d",
-      }}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={handleMouseLeave}
-      initial={{ opacity: 0, y: 40 }}
-      animate={{ opacity: 1, y: 0 }}
+      className="group relative flex flex-col sm:flex-row items-center sm:items-start gap-7 bg-[#221B1B]/70 border border-white/10 hover:border-[#A90E02]/50 p-6 sm:p-8 transition-colors duration-500 shadow-2xl overflow-visible"
+      initial={{ opacity: 0, y: 32, scale: 0.95 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.1 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{
-        type: "spring",
-        stiffness: 90,
-        damping: 18,
-        delay: index * 0.08,
+        duration: 1.05,
+        ease: [0.16, 1, 0.3, 1],
+        delay: index * 0.1,
       }}
     >
-      {/* Light-Sweep Hover Animation */}
-      <AnimatePresence>
-        {isHovered && (
-          <motion.div
-            className="absolute inset-0 pointer-events-none z-30 opacity-30 bg-gradient-to-r from-transparent via-[#FFFBD4]/30 to-transparent -skew-x-12"
-            initial={{ x: "-100%" }}
-            animate={{ x: "200%" }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.8, ease: "easeInOut" }}
-          />
-        )}
-      </AnimatePresence>
+      {/* Uiverse Skip / NOU Reverse UNO Card */}
+      <div className="shrink-0 pb-6 sm:pb-0">
+        <UnoSkillCard variant={unoVariant} label={domain} />
+      </div>
 
-      <div className="p-8 sm:p-10 relative z-20">
+      {/* Preserved Domain Skills Data */}
+      <div className="relative z-20 flex-1 w-full min-w-0">
         
         {/* Card Header */}
         <div className="flex items-center justify-between gap-4 mb-6">
@@ -354,23 +312,34 @@ export default function Skills() {
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
         
         {/* Section Header Stack */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16">
+        <motion.div
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={scrollViewport}
+        >
           <div>
-            <span 
+            <motion.span
+              variants={textPopUpVariant}
               className="block font-script-accent text-[#A90E02] text-5xl sm:text-6xl font-bold mb-2 select-none"
             >
               Technical Core &amp;
-            </span>
-            <h2 
+            </motion.span>
+            <motion.h2
+              variants={textPopUpVariant}
               className="font-display-heavy text-white leading-none tracking-tight uppercase"
               style={{ fontSize: "clamp(3.5rem, 8vw, 7.5rem)", textRendering: "geometricPrecision" }}
             >
               Architecture Specs
-            </h2>
+            </motion.h2>
           </div>
 
           {/* Domain Tab Navigation Bar */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+          <motion.div
+            variants={textPopUpVariant}
+            className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none"
+          >
             {SKILL_DOMAINS.map((domain) => {
               const isActive = selectedDomain === domain;
               return (
@@ -394,19 +363,19 @@ export default function Skills() {
                 </button>
               );
             })}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* Dynamic Skeleton UI or Filtered Skill Architecture Grid */}
         {isLoading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-10">
             <SkillSkeletonCard />
             <SkillSkeletonCard />
           </div>
         ) : (
           <motion.div
             layout
-            className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start"
+            className="grid grid-cols-1 xl:grid-cols-2 gap-10 items-start"
           >
             <AnimatePresence mode="popLayout">
               {displayedDomains.map((domain, idx) => (

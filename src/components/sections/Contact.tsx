@@ -8,6 +8,7 @@ import {
   staggerContainer,
   fadeUpVariant,
   fadeRightVariant,
+  textPopUpVariant,
   scrollViewport,
 } from "@/lib/animations";
 
@@ -134,7 +135,7 @@ export default function Contact() {
             whileInView="visible"
             viewport={scrollViewport}
           >
-            <motion.div variants={fadeUpVariant}>
+            <motion.div variants={textPopUpVariant}>
               <span className="font-mono-label text-mono-label text-[#A90E02] uppercase tracking-widest text-[11px] block mb-4 font-bold">
                 Get in Touch
               </span>
@@ -150,7 +151,7 @@ export default function Contact() {
             </motion.div>
 
             <motion.p
-              variants={fadeUpVariant}
+              variants={textPopUpVariant}
               className="text-on-surface-variant text-body-md leading-relaxed mb-10"
             >
               I&apos;m currently open to collaborative innovation, research opportunities,

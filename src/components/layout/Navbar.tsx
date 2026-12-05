@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
+import { motion, AnimatePresence, useScroll } from "framer-motion";
+import { useLenis } from "lenis/react";
 import { navItems } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +19,7 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const { scrollYProgress } = useScroll();
+  const lenis = useLenis();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -45,7 +47,11 @@ export default function Navbar() {
     const id = href.slice(1);
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+      if (lenis) {
+        lenis.scrollTo(element, { duration: 1.4 });
+      } else {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
     }
     setIsMobileMenuOpen(false);
   };

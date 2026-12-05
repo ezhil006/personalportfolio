@@ -62,10 +62,10 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-10 mb-12">
             {/* Brand */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              initial={{ opacity: 0, y: 24, scale: 0.94 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 1.15, ease: [0.16, 1, 0.3, 1] }}
             >
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#4d8eff] to-[#571bc1] flex items-center justify-center text-xs font-bold text-white">
@@ -83,10 +83,10 @@ export default function Footer() {
             {/* Navigation */}
             <motion.div
               className="flex flex-wrap gap-x-6 gap-y-2"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
+              initial={{ opacity: 0, y: 24, scale: 0.94 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 1.15, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             >
               {navLinks.map((link) => (
                 <Link
@@ -103,10 +103,10 @@ export default function Footer() {
             {/* Social */}
             <motion.div
               className="flex gap-3"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              initial={{ opacity: 0, y: 24, scale: 0.94 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 1.15, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
             >
               {socialLinks.map((social) => (
                 <motion.a

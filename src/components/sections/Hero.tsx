@@ -1,10 +1,16 @@
 "use client";
 
 import { useRef, MouseEvent } from "react";
+import dynamic from "next/dynamic";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Download, ExternalLink, Mail, Sparkles } from "lucide-react";
+import { Download, Mail, Sparkles } from "lucide-react";
 import { personalInfo } from "@/data/portfolio";
+import { scrollViewport } from "@/lib/animations";
 import Image from "next/image";
+
+const PyramidLoader = dynamic(() => import("@/components/ui/PyramidLoader"), {
+  loading: () => <div className="h-[56.25vh] w-[56.25vw]" aria-hidden="true" />,
+});
 
 const LinkedInIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -64,11 +70,16 @@ export default function Hero() {
     y.set(0);
   };
 
-  const springReveal = {
-    initial: { opacity: 0, y: 30 },
-    whileInView: { opacity: 1, y: 0 },
-    transition: { type: "spring" as const, stiffness: 90, damping: 20 },
-  };
+  const slowPopUp = (delay = 0) => ({
+    initial: { opacity: 0, y: 28, scale: 0.94 },
+    whileInView: { opacity: 1, y: 0, scale: 1 },
+    viewport: scrollViewport,
+    transition: {
+      duration: 1.15,
+      delay,
+      ease: [0.16, 1, 0.3, 1] as const,
+    },
+  });
 
   return (
     <section
@@ -95,10 +106,18 @@ export default function Hero() {
 
       {/* Main Container */}
       <div className="relative z-10 mx-auto max-w-[1280px] w-full px-6 md:px-16 flex-1 flex flex-col justify-center gap-10 py-8">
-        
+
+        {/* 3D Pyramid Feature at Top of Hero */}
+        <motion.div
+          {...slowPopUp(0)}
+          className="flex w-full items-center justify-center"
+        >
+          <PyramidLoader />
+        </motion.div>
+
         {/* Phase 1: Status Badge & Top HUD Bar */}
         <motion.div
-          {...springReveal}
+          {...slowPopUp(0.1)}
           className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6"
         >
           {/* Left Badge: Glassmorphism pill with pulsating emerald green dot */}
@@ -125,21 +144,24 @@ export default function Hero() {
           <div className="md:col-span-7 flex flex-col gap-6">
             
             {/* Layered Editorial Headline Stack */}
-            <motion.div
-              {...springReveal}
-              className="flex flex-col relative select-none"
-            >
-              <h1 className="font-display-heavy text-white text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight leading-[0.95]">
+            <div className="flex flex-col relative select-none">
+              <motion.h1
+                {...slowPopUp(0.18)}
+                className="font-display-heavy text-white text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight leading-[0.95]"
+              >
                 BUILDING SCALABLE
-              </h1>
-              <span className="font-script-accent text-[#FF2D2D] text-6xl sm:text-7xl md:text-8xl lg:text-9xl -mt-4 sm:-mt-6 tracking-wide transform -rotate-1 drop-shadow-[0_0_35px_rgba(255,45,45,0.7)] font-bold">
+              </motion.h1>
+              <motion.span
+                {...slowPopUp(0.3)}
+                className="font-script-accent text-[#FF2D2D] text-6xl sm:text-7xl md:text-8xl lg:text-9xl -mt-4 sm:-mt-6 tracking-wide transform -rotate-1 drop-shadow-[0_0_35px_rgba(255,45,45,0.7)] font-bold"
+              >
                 Software &amp; Systems
-              </span>
-            </motion.div>
+              </motion.span>
+            </div>
 
             {/* Bio Paragraph */}
             <motion.p
-              {...springReveal}
+              {...slowPopUp(0.42)}
               className="text-[#D4D0CD] text-body-lg max-w-[600px] leading-[1.65] font-editorial-body"
             >
               Passionate Information Technology student and software developer specializing in high-performance web applications, clean API architectures, and digital solutions. Focused on writing clean, production-ready code with measurable impact.
@@ -147,7 +169,7 @@ export default function Hero() {
 
             {/* Action HUD & Professional Dock */}
             <motion.div
-              {...springReveal}
+              {...slowPopUp(0.52)}
               className="flex flex-wrap gap-4 items-center pt-2"
             >
               {/* Primary CTA: Solid Crimson Button */}
@@ -204,7 +226,7 @@ export default function Hero() {
 
           {/* Right Column — Phase 2: Studio Portrait Card with 3D Tilt */}
           <motion.div
-            {...springReveal}
+            {...slowPopUp(0.28)}
             className="md:col-span-5 flex justify-center relative perspective-1000"
           >
             <motion.div
@@ -239,15 +261,8 @@ export default function Hero() {
                 <div className="flex items-center justify-between mb-1.5">
                   <div className="flex items-center gap-1.5 font-mono-label text-xs text-white font-bold uppercase tracking-wider">
                     <Sparkles size={14} className="text-[#FF2D2D] animate-pulse" />
-                    <span>SOFTWARE ENGINE</span>
+                    <span>EZHIL SUVINARASU A</span>
                   </div>
-                  <span className="font-mono-label text-[10px] text-[#FF2D2D] font-semibold tracking-wider">
-                    REG: 721225ITDA12
-                  </span>
-                </div>
-
-                <div className="font-mono-label text-[11px] text-[#B0ACAA] tracking-tight">
-                  React • Vite • TypeScript • Tailwind CSS • C • SQL
                 </div>
               </div>
             </motion.div>
@@ -258,12 +273,11 @@ export default function Hero() {
 
       {/* Phase 3: Bottom Ticker / Tech Stack Bar */}
       <motion.div
-        {...springReveal}
+        {...slowPopUp(0.2)}
         className="relative z-10 border-t border-white/10 bg-[#0E0D0C]/90 py-3.5 px-6"
       >
         <div className="mx-auto max-w-[1280px] w-full flex items-center justify-between text-xs font-mono-label text-[#B0ACAA] tracking-widest uppercase overflow-x-auto whitespace-nowrap scrollbar-none">
-          <span>REACT • VITE • TYPESCRIPT • TAILWIND • C • SQL</span>
-          <span className="hidden sm:inline text-white/30">|</span>
+          <span className="hidden sm:inline text-white/30"></span>
           <span className="text-[#FF2D2D]">COIMBATORE, INDIA</span>
         </div>
       </motion.div>

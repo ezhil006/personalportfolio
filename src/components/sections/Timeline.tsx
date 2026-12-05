@@ -6,6 +6,7 @@ import { experience, education, certificates } from "@/data/portfolio";
 import {
   staggerContainer,
   timelineNodeVariant,
+  textPopUpVariant,
   scrollViewport,
 } from "@/lib/animations";
 import { Briefcase, GraduationCap, Award, ExternalLink } from "lucide-react";
@@ -112,20 +113,30 @@ export default function Timeline() {
       {/* Header */}
       <motion.div
         className="text-center mb-20"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        variants={staggerContainer}
+        initial="hidden"
+        whileInView="visible"
         viewport={scrollViewport}
-        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       >
-        <span className="font-mono-label text-mono-label text-primary uppercase tracking-widest text-[11px] block mb-3">
+        <motion.span
+          variants={textPopUpVariant}
+          className="font-mono-label text-mono-label text-primary uppercase tracking-widest text-[11px] block mb-3"
+        >
           Career &amp; Education
-        </span>
-        <h2 className="font-headline-lg text-headline-lg text-white mb-4">
+        </motion.span>
+        <motion.h2
+          variants={textPopUpVariant}
+          className="font-headline-lg text-headline-lg text-white mb-4"
+        >
           Journey &amp; Growth
-        </h2>
-        <p className="section-subtitle text-on-surface-variant leading-relaxed mx-auto" style={{ maxWidth: "520px" }}>
+        </motion.h2>
+        <motion.p
+          variants={textPopUpVariant}
+          className="section-subtitle text-on-surface-variant leading-relaxed mx-auto"
+          style={{ maxWidth: "520px" }}
+        >
           Every milestone, every line of code, every challenge solved — building toward something extraordinary.
-        </p>
+        </motion.p>
       </motion.div>
 
       {/* Timeline */}

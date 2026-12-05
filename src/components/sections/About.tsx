@@ -5,6 +5,7 @@ import { Users, Brain, GraduationCap, Trophy, Code2, Zap, Sparkles } from "lucid
 import {
   staggerContainer,
   fadeUpVariant,
+  textPopUpVariant,
   scrollViewport,
 } from "@/lib/animations";
 
@@ -76,23 +77,33 @@ export default function About() {
       {/* Section Header */}
       <motion.div
         className="mb-16 text-center"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        variants={staggerContainer}
+        initial="hidden"
+        whileInView="visible"
         viewport={scrollViewport}
-        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border-primary/20 mb-4">
+        <motion.div
+          variants={textPopUpVariant}
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border-primary/20 mb-4"
+        >
           <Sparkles size={12} className="text-primary" />
           <span className="font-mono-label text-mono-label text-primary uppercase tracking-widest text-[10px]">
             Who I Am
           </span>
-        </div>
-        <h2 className="font-headline-lg text-headline-lg text-white mb-4">
+        </motion.div>
+        <motion.h2
+          variants={textPopUpVariant}
+          className="font-headline-lg text-headline-lg text-white mb-4"
+        >
           Beyond the Code
-        </h2>
-        <p className="section-subtitle text-on-surface-variant text-body-md leading-relaxed mx-auto" style={{ maxWidth: "480px" }}>
+        </motion.h2>
+        <motion.p
+          variants={textPopUpVariant}
+          className="section-subtitle text-on-surface-variant text-body-md leading-relaxed mx-auto"
+          style={{ maxWidth: "480px" }}
+        >
           A developer, leader, and perpetual learner — building systems that matter.
-        </p>
+        </motion.p>
       </motion.div>
 
       {/* Bento Grid */}

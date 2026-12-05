@@ -5,8 +5,8 @@
 
 .pyramidLoader {
   position: relative;
-  width: 300px;
-  height: 300px;
+  width: 56.25vw;
+  height: 56.25vh;
   display: block;
   transform-style: preserve-3d;
   transform: rotateX(-20deg);
@@ -27,8 +27,8 @@
 }
 
 .side {
-  width: 70px;
-  height: 70px;
+  width: 52.5vmin;
+  height: 52.5vmin;
   position: absolute;
   top: 0;
   left: 0;
@@ -60,8 +60,8 @@
 }
 
 .shadow {
-  width: 60px;
-  height: 60px;
+  width: 45vmin;
+  height: 45vmin;
   background: #ff6f61;
   position: absolute;
   top: 0;
@@ -69,6 +69,6 @@
   right: 0;
   bottom: 0;
   margin: auto;
-  transform: rotateX(90deg) translateZ(-40px);
-  filter: blur(12px);
+  transform: rotateX(90deg) translateZ(-30vmin);
+  filter: blur(7.5vmin);
 }
