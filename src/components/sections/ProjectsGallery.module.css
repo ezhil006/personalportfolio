@@ -1,0 +1,29 @@
+@keyframes projectsMarqueeRtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: projectsMarqueeRtl 34s linear infinite;
+}
+
+.trackPaused,
+.viewport:hover .track,
+.viewport:focus-within .track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+  }
+}

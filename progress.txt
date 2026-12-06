@@ -1,0 +1,52 @@
+# ==============================================================================
+# Project Progress Ledger (Cross-Reference with PRD.md)
+# ==============================================================================
+# Format of Task Status Index:
+#   TASK-XXX | STATUS | PRIORITY | SHORT_SUMMARY
+# Valid statuses: DONE, IN_PROGRESS, TODO, BLOCKED
+#
+# Agent Instructions:
+# 1. Read this file and PRD.md before starting work.
+# 2. Pick the highest-priority TODO task whose dependencies in PRD.md are DONE.
+# 3. After verification (tsc, eslint, next build), update status to DONE and
+#    append a short entry to the Execution Log below.
+# ==============================================================================
+
+REPO=https://github.com/ezhil006/personalportfolio.git
+BRANCH=main
+CURRENT_HEAD=af54bb4
+LIVE_URL=https://personalportfolio-tau-three.vercel.app
+LAST_UPDATED=2026-12-05T09:30:00+05:30
+NEXT_RECOMMENDED_TASK=TASK-010
+
+# ------------------------------------------------------------------------------
+# Task Status Index
+# ------------------------------------------------------------------------------
+TASK-001 | DONE | P0 | Core App Shell, Navigation & Design System
+TASK-002 | DONE | P0 | Hero Section & Interactive Studio Portrait Card
+TASK-003 | DONE | P0 | Resume PDF Asset & Direct Download CTA
+TASK-004 | DONE | P1 | Terminology Standardization ("Software Development")
+TASK-005 | DONE | P0 | GitHub -> Vercel Deployment Config & Documentation
+TASK-006 | DONE | P1 | 3D Pyramid Loader Integration (Hero & loading.tsx)
+TASK-007 | DONE | P1 | Lenis Smooth Page & Anchor Scrolling
+TASK-008 | DONE | P1 | Slow Pop-Up Scroll Text Animations Across All Sections
+TASK-009 | DONE | P1 | Skip & NOU Reverse UNO Card UI in Skills Section
+TASK-010 | TODO | P0 | Sync Portfolio Data, Social Links & Real Project URLs
+TASK-011 | TODO | P0 | Working Contact Form API Route & Client States
+TASK-012 | TODO | P1 | Resolve All Remaining ESLint Errors & Redundant Code
+TASK-013 | TODO | P1 | SEO Metadata Completeness, sitemap.ts, robots.ts & Image Optimization
+TASK-014 | TODO | P1 | Accessibility, prefers-reduced-motion & Mobile Polish
+TASK-015 | TODO | P2 | Automated Smoke & E2E Verification Suite
+TASK-016 | TODO | P0 | Final Vercel Production Push & Live Verification
+
+# ------------------------------------------------------------------------------
+# Execution Log (Chronological)
+# ------------------------------------------------------------------------------
+[2026-11-30] TASK-001, TASK-002 | DONE | Initial Next.js 16 portfolio shell, Hero, About, Skills, ProjectsGallery, Timeline, Contact, Footer, and /lookbook route committed (62b7ec8).
+[2026-12-02] TASK-003 | DONE | Added public/Ezhil_Suvinarasu_Resume.pdf (79,815 bytes) and wired Download Resume (PDF) button in src/components/sections/Hero.tsx (c547c90).
+[2026-12-02] TASK-005 | DONE | Updated .gitignore (!.env.example), added .vercelignore, .env.example, and DEPLOYMENT.md; verified Vercel CLI linkage & GitHub auto-deploy (3b85787, 556ca8c).
+[2026-12-02] TASK-004 | DONE | Replaced Full Stack / full-stack wording with Software Development / Software Developer across 9 files in src/ and verified live production deploy (afc803e).
+[2026-12-04] TASK-006 | DONE | Added Uiverse.io PyramidLoader (CSS Modules), removed loading bar from LoadingScreen/page.tsx, added PyramidLoader to top of Hero.tsx, and created src/app/loading.tsx (29bcbfd, af54bb4).
+[2026-12-04] TASK-007, TASK-008 | DONE | Tuned Lenis smooth wheel/anchor scrolling (SmoothScroll.tsx, Navbar.tsx) and applied slow pop-up text reveal animations across animations.ts, SectionHeader.tsx, Hero, About, Skills, ProjectsGallery, Timeline, Contact, and Footer (af54bb4).
+[2026-12-04] TASK-009 | DONE | Replaced SkillNodeCard with Uiverse.io Skip (blue) and NOU Reverse (red) UNO cards (UnoSkillCard.tsx, UnoSkillCard.module.css) in Skills.tsx while preserving all domain data, proficiency meters, and System Spec drawers. Passed eslint on touched files, tsc --noEmit, and next build (af54bb4).
+[2026-12-05] AUDIT | NOTE | Baseline checks at HEAD af54bb4: working tree clean; npx tsc --noEmit and npm run build pass; npx eslint . --quiet reports 19 pre-existing errors across LiceriaLookbookApp.tsx, DepthMappedPortraitCard.tsx, Interactive3DCard.tsx, GradientText.tsx, ScrollExpand.tsx, and src/hooks/index.ts (tracked in TASK-012).

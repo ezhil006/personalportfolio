@@ -1,418 +1,502 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Filter, X, ExternalLink, Sparkles, CheckCircle2, ArrowRight } from "lucide-react";
-import MagicBento, { BentoCardData } from "@/components/ui/MagicBento";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import {
+  Code2,
+  MonitorSmartphone,
+  Database,
+  GitBranch,
+  Brain,
+  Maximize2,
+  X,
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Sparkles,
+} from "lucide-react";
+import {
+  staggerContainer,
+  textPopUpVariant,
+  scrollViewport,
+} from "@/lib/animations";
+import styles from "./ProjectsGallery.module.css";
 
-const GithubIcon = ({ size = 16 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-    <path d="M9 18c-4.51 2-5-2-7-2" />
-  </svg>
-);
-
-const CATEGORIES = ["All", "Software Development", "Web App", "AI / Systems", "Research"];
-
-export interface FullProjectDetail {
-  id: string;
-  title: string;
-  description: string;
+interface StackTag {
   label: string;
-  category: string;
-  image: string;
-  technologies: string[];
-  features: string[];
-  problem: string;
-  tradeoffs: string;
-  githubUrl?: string;
-  liveUrl?: string;
-  status: "COMPLETED" | "IN_PROGRESS";
+  highlighted?: boolean;
 }
 
-const detailedProjectsData: FullProjectDetail[] = [
+interface StackCard {
+  id: string;
+  indexLabel: string;
+  eyebrow: string;
+  eyebrowColor: "coral" | "emerald";
+  title: string;
+  description: string;
+  expandedSummary: string;
+  highlights: string[];
+  variant: "elevated" | "filled";
+  icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
+  iconColorClass: string;
+  tags: StackTag[];
+  footerLeft: string;
+  footerRight: string;
+}
+
+const STACK_CARDS: StackCard[] = [
   {
-    id: "agritech",
-    title: "Integrated AgriTech Platform",
-    description: "An AI-powered MVP architecture connecting farmers and consumers with real-time price predictions, logistics optimization, and direct marketplace capabilities.",
-    label: "Software Development • ML",
-    category: "Software Development",
-    image: "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?q=80&w=1200&auto=format&fit=crop",
-    technologies: ["React", "TypeScript", "Node.js", "Python", "Machine Learning", "REST APIs"],
-    features: [
-      "AI-powered crop price prediction engine",
-      "Direct farmer-consumer zero-middleman marketplace",
-      "Supply chain and logistics route optimization",
-      "Real-time regional market analytics dashboard",
-      "Multi-role RBAC authentication system",
+    id: "programming-languages",
+    indexLabel: "01",
+    eyebrow: "Foundations",
+    eyebrowColor: "coral",
+    title: "Programming Languages",
+    description:
+      "Systems-level memory control, object-oriented design patterns, and rapid algorithmic scripting across compiled and interpreted runtimes.",
+    expandedSummary:
+      "Strong multi-paradigm foundation spanning low-level procedural memory management in C/C++, strongly typed object-oriented architecture in Java, and rapid backend/AI prototyping in Python.",
+    highlights: [
+      "Manual memory & pointer semantics, data structures, and performance-conscious code in C & C++",
+      "Object-oriented modeling, inheritance hierarchies, and type-safe application logic in Java",
+      "Fast API prototyping, automation, and machine learning workflows in Python",
+      "Competitive problem solving and algorithmic complexity optimization",
     ],
-    problem: "Bridging the information asymmetry between regional agricultural producers and wholesale buyers with low-latency predictive insights.",
-    tradeoffs: "Implemented client-side predictive caching over server REST calls to reduce latency by 45% on low-bandwidth rural networks.",
-    githubUrl: "https://github.com/ezhilsuvinarasu",
-    liveUrl: "https://github.com/ezhilsuvinarasu",
-    status: "COMPLETED",
+    variant: "elevated",
+    icon: Code2,
+    iconColorClass: "text-[#FF2D2D]",
+    tags: [
+      { label: "C" },
+      { label: "C++" },
+      { label: "Java" },
+      { label: "Python" },
+    ],
+    footerLeft: "4 Core Languages",
+    footerRight: "Systems & Scripting",
   },
   {
-    id: "habittracker",
-    title: "Habit Tracker Engine",
-    description: "A software web application for building and tracking daily routines with streak analytics, gamified progress, and a ultra-minimal dark UI.",
-    label: "Web App • Productivity",
-    category: "Web App",
-    image: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?q=80&w=1200&auto=format&fit=crop",
-    technologies: ["React", "Vite", "TypeScript", "Tailwind CSS", "LocalStorage Sync"],
-    features: [
-      "Daily habit tracking with streak counters",
-      "Visual analytics and completion rate charts",
-      "Category-based habit organization & tags",
-      "Sub-50ms offline state updates",
-      "Lightweight local storage persistence",
+    id: "web-mobile-dev",
+    indexLabel: "02",
+    eyebrow: "Software & Cross-Platform",
+    eyebrowColor: "emerald",
+    title: "Web & Mobile Development",
+    description:
+      "End-to-end product engineering—from semantic markup, responsive interfaces, and server-rendered React/Next.js apps to native-compiled Flutter mobile experiences.",
+    expandedSummary:
+      "Production-focused engineering across modern browser and mobile platforms: accessible HTML/CSS, strongly typed TypeScript, full React & Next.js App Router architectures, Node.js APIs, and cross-platform Flutter apps in Dart.",
+    highlights: [
+      "Modern React.js & Next.js App Router architectures with SSR, SSG, and interactive motion",
+      "Type-safe client and server codebases with TypeScript and Node.js",
+      "Cross-platform mobile development using Flutter and Dart (e.g., VALID8 AI)",
+      "Responsive, hardware-accelerated UI systems built with Tailwind CSS",
     ],
-    problem: "Eliminating habit fragmentation by delivering sub-50ms offline streak updates and intelligent routine recommendation triggers.",
-    tradeoffs: "Opted for LocalStorage persistence with background sync over database dependency to guarantee sub-50ms offline state updates.",
-    githubUrl: "https://github.com/ezhilsuvinarasu",
-    liveUrl: "https://github.com/ezhilsuvinarasu",
-    status: "COMPLETED",
+    variant: "filled",
+    icon: MonitorSmartphone,
+    iconColorClass: "text-[#FFFBD4]",
+    tags: [
+      { label: "HTML" },
+      { label: "CSS" },
+      { label: "JavaScript" },
+      { label: "TypeScript" },
+      { label: "Node.js" },
+      { label: "React.js", highlighted: true },
+      { label: "Next.js", highlighted: true },
+      { label: "Flutter" },
+      { label: "Dart" },
+    ],
+    footerLeft: "9 Frameworks & Runtimes",
+    footerRight: "Web · API · Mobile",
   },
   {
-    id: "ecopulse",
-    title: "EcoPulse Waste Management",
-    description: "An intelligent waste management platform featuring real-time truck GPS telemetry, municipal analytics, citizen complaint tracking, and worker dispatching.",
-    label: "AI / Systems • Sustainability",
-    category: "AI / Systems",
-    image: "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?q=80&w=1200&auto=format&fit=crop",
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Python", "FastAPI", "WebSockets"],
-    features: [
-      "Multi-role dashboard (Municipal Admin, Citizen, Worker)",
-      "Real-time waste collection vehicle tracking via WebSockets",
-      "Citizen complaint resolution management pipeline",
-      "Automated worker dispatch & route optimization",
-      "Environmental impact analytics engine",
+    id: "database",
+    indexLabel: "03",
+    eyebrow: "Persistence",
+    eyebrowColor: "coral",
+    title: "Database",
+    description:
+      "Relational schema normalization, indexing, and ACID-compliant query optimization.",
+    expandedSummary:
+      "Structured relational database modeling and query design focused on data integrity, normalized table relationships, index-backed lookups, and reliable backend persistence.",
+    highlights: [
+      "Normalized schema design (1NF–3NF) and foreign-key relationship modeling",
+      "Complex joins, aggregations, and query tuning in SQL & MySQL",
+      "ACID transaction safety for reliable application state",
     ],
-    problem: "Transforming municipal waste logistics into a real-time data pipeline for route optimization and citizen engagement.",
-    tradeoffs: "Utilized WebSockets for active truck GPS telemetry while batching municipal reports to minimize server load.",
-    githubUrl: "https://github.com/ezhilsuvinarasu",
-    liveUrl: "https://github.com/ezhilsuvinarasu",
-    status: "IN_PROGRESS",
+    variant: "elevated",
+    icon: Database,
+    iconColorClass: "text-[#FF2D2D]",
+    tags: [{ label: "SQL" }, { label: "MySQL" }],
+    footerLeft: "Relational Engines",
+    footerRight: "Schema & Queries",
   },
   {
-    id: "icltset",
-    title: "Network Core Virtualization Research",
-    description: "ICLTSET'26 Research presentation on Architectural Realities and Network Virtualization, exploring low-latency network slicing and hypervisor performance.",
-    label: "Cloud • SDN Research",
-    category: "Research",
-    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop",
-    technologies: ["Research", "Network Virtualization", "Cloud Architecture", "SDN"],
-    features: [
-      "Architectural realities analysis in cloud virtualization",
-      "Network virtualization deep dive & SDN benchmarking",
-      "Cloud infrastructure paradigms comparison",
-      "Low-latency hypervisor overhead metrics",
+    id: "tools-platforms",
+    indexLabel: "04",
+    eyebrow: "Workflow",
+    eyebrowColor: "coral",
+    title: "Tools & Platforms",
+    description:
+      "Distributed version control, branching strategies, pull-request reviews, and release automation.",
+    expandedSummary:
+      "Clean engineering workflows powered by Git history hygiene, collaborative GitHub branching/PR reviews, and automated CI/CD production deployments.",
+    highlights: [
+      "Feature branching, clean commit conventions, and merge conflict resolution in Git",
+      "Collaborative repository management, issue tracking, and code reviews on GitHub",
+      "Automated build and deployment pipelines connecting GitHub to Vercel",
     ],
-    problem: "Analyzing modern cloud virtualization bottlenecks to propose low-latency network slicing architectures.",
-    tradeoffs: "Compared software-defined networking (SDN) protocols against physical hardware switches to benchmark hypervisor overhead.",
-    githubUrl: "https://github.com/ezhilsuvinarasu",
-    liveUrl: "https://github.com/ezhilsuvinarasu",
-    status: "COMPLETED",
+    variant: "elevated",
+    icon: GitBranch,
+    iconColorClass: "text-[#FF2D2D]",
+    tags: [{ label: "Git" }, { label: "GitHub" }],
+    footerLeft: "Version Control",
+    footerRight: "CI/CD & Collaboration",
   },
   {
-    id: "apis",
-    title: "High-Performance API Architectures",
-    description: "Clean RESTful & WebSocket API architectures built for high concurrency, microsecond query caching, and fault-tolerant microservice communication.",
-    label: "Systems Architecture",
-    category: "Software Development",
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop",
-    technologies: ["Node.js", "TypeScript", "Express", "PostgreSQL", "Redis", "Docker"],
-    features: [
-      "Fault-tolerant microservice API gateway",
-      "Microsecond Redis query caching layer",
-      "Automated OpenAPI/Swagger documentation",
-      "JWT & Rate-limiting middleware security",
+    id: "core-cs",
+    indexLabel: "05",
+    eyebrow: "Theory & Intelligence",
+    eyebrowColor: "coral",
+    title: "Core CS Concepts",
+    description:
+      "Algorithmic problem solving, systems architecture, and applied machine intelligence spanning vision and natural language.",
+    expandedSummary:
+      "Deep computer science fundamentals connecting theoretical algorithms and OS/network mechanics with applied AI, Computer Vision, and Natural Language Processing systems.",
+    highlights: [
+      "Data Structures & Algorithms (DSA) for time- and space-efficient software design",
+      "Core systems pillars: OOP, DBMS, Computer Networks, and Operating Systems",
+      "Applied Artificial Intelligence, Computer Vision, and NLP integration",
     ],
-    problem: "Delivering robust, low-latency API infrastructure capable of serving concurrent real-time client applications.",
-    tradeoffs: "Prioritized Redis in-memory caching for frequently requested telemetry endpoints to lower database I/O.",
-    githubUrl: "https://github.com/ezhilsuvinarasu",
-    liveUrl: "https://github.com/ezhilsuvinarasu",
-    status: "COMPLETED",
-  },
-  {
-    id: "opensource",
-    title: "Selected Open Source Repositories",
-    description: "Production-ready open source software tools, utility packages, algorithms, and developer tools published for the community.",
-    label: "Open Source",
-    category: "Web App",
-    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop",
-    technologies: ["TypeScript", "React", "NPM Package", "Jest", "CI/CD GitHub Actions"],
-    features: [
-      "Modular TypeScript utility libraries",
-      "Automated CI/CD testing and linting workflow",
-      "Clean zero-dependency components",
-      "Comprehensive API documentation and examples",
+    variant: "filled",
+    icon: Brain,
+    iconColorClass: "text-[#FF2D2D]",
+    tags: [
+      { label: "Data Structures & Algorithms (DSA)", highlighted: true },
+      { label: "OOP" },
+      { label: "DBMS" },
+      { label: "Computer Networks" },
+      { label: "Operating Systems" },
+      { label: "AI" },
+      { label: "Computer Vision" },
+      { label: "NLP" },
     ],
-    problem: "Creating reusable, high-reliability software packages to accelerate front-end and software development workflows.",
-    tradeoffs: "Kept external dependencies to zero to minimize bundle footprint and avoid supply-chain vulnerability risks.",
-    githubUrl: "https://github.com/ezhilsuvinarasu",
-    liveUrl: "https://github.com/ezhilsuvinarasu",
-    status: "COMPLETED",
+    footerLeft: "8 Core Pillars",
+    footerRight: "Systems · AI · Vision",
   },
 ];
 
 /**
- * Projects Section — Dynamic MagicBento Showcase Component with Interactive Detail Modal
+ * Projects & Technical Stack Continuous Right-to-Left Carousel.
+ * Smoothly loops all cards from right to left and pauses when hovered or expanded on tap.
  */
 export default function ProjectsGallery() {
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const [activeProject, setActiveProject] = useState<FullProjectDetail | null>(null);
+  const [expandedCardIndex, setExpandedCardIndex] = useState<number | null>(
+    null
+  );
+  const prefersReducedMotion = useReducedMotion();
 
-  // Close modal on Escape key
+  const expandedCard =
+    expandedCardIndex !== null ? STACK_CARDS[expandedCardIndex] : null;
+  const isTrackPaused = expandedCard !== null;
+
+  /* Keyboard Escape & Arrow navigation when a card is expanded */
   useEffect(() => {
+    if (expandedCardIndex === null) return;
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActiveProject(null);
+      if (e.key === "Escape") {
+        setExpandedCardIndex(null);
+      } else if (e.key === "ArrowRight") {
+        setExpandedCardIndex((prev) =>
+          prev === null ? 0 : (prev + 1) % STACK_CARDS.length
+        );
+      } else if (e.key === "ArrowLeft") {
+        setExpandedCardIndex((prev) =>
+          prev === null
+            ? 0
+            : (prev - 1 + STACK_CARDS.length) % STACK_CARDS.length
+        );
+      }
     };
+
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  }, [expandedCardIndex]);
 
-  const filteredProjects = detailedProjectsData.filter((proj) => {
-    if (selectedCategory === "All") return true;
-    return proj.category === selectedCategory;
-  });
-
-  // Map to BentoCardData preserving all MagicBento animations and effects
-  const bentoCards: BentoCardData[] = filteredProjects.map((proj) => ({
-    color: "#1A1817",
-    title: proj.title,
-    description: proj.description,
-    label: proj.label,
-    image: proj.image,
-    onClick: () => setActiveProject(proj),
-  }));
+  const loopItems = prefersReducedMotion
+    ? STACK_CARDS.map((card, idx) => ({ card, idx, duplicate: false }))
+    : [
+      ...STACK_CARDS.map((card, idx) => ({ card, idx, duplicate: false })),
+      ...STACK_CARDS.map((card, idx) => ({ card, idx, duplicate: true })),
+    ];
 
   return (
-    <section id="projects" className="py-24 md:py-36 bg-[#0E0D0C] relative overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12">
-        {/* Section Header */}
+    <section
+      id="projects"
+      className="py-24 md:py-36 bg-[#0E0D0C] relative overflow-hidden border-t border-white/5"
+    >
+      <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col gap-10">
+        {/* Editorial Section Header */}
         <motion.div
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12"
-          initial={{ opacity: 0, y: 28, scale: 0.94 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 1.15, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col gap-2 border-b border-[#32302F] pb-6"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={scrollViewport}
         >
-          <div>
+          <div className="flex flex-col gap-2 max-w-2xl">
             <motion.h2
-              initial={{ opacity: 0, y: 24, scale: 0.94 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-              className="text-5xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight font-display-heavy uppercase"
-              style={{ fontFamily: "Syne, sans-serif" }}
+              variants={textPopUpVariant}
+              className="text-3xl md:text-5xl font-bold text-[#FFFBD4] tracking-tight"
+              style={{ fontFamily: "Playfair Display, serif" }}
             >
-              Selected{" "}
-              <span
-                className="italic text-[#FF2D2D] font-script-accent normal-case"
-                style={{ fontFamily: "Playfair Display, serif" }}
-              >
-                Works
-              </span>
+              Projects &amp; Technical Stack
             </motion.h2>
+
             <motion.p
-              initial={{ opacity: 0, y: 24, scale: 0.95 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 1.15, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[#D4D0CD] text-body-md max-w-xl mt-3 font-editorial-body"
+              variants={textPopUpVariant}
+              className="text-base text-[#D4D0CD] leading-relaxed font-editorial-body"
             >
-              Interactive Engineering Showcase &amp; Architectural Systems
+              A continuous right-to-left engineering deck. Hover to pause or tap
+              any card to expand full architecture details.
             </motion.p>
           </div>
-
-          {/* Category Filter Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-            <Filter className="w-4 h-4 text-[#FF2D2D] mr-2 shrink-0 hidden sm:block" />
-            {CATEGORIES.map((cat) => {
-              const isActive = selectedCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-2 text-xs font-mono uppercase tracking-wider transition-all duration-300 cursor-pointer shrink-0 border ${
-                    isActive
-                      ? "bg-[#A90E02] text-[#FFFBD4] border-[#FF2D2D] shadow-[0_0_15px_rgba(255,45,45,0.4)] font-bold"
-                      : "bg-[#1A1817] text-[#8C8C8C] border-white/10 hover:text-white hover:border-white/30"
-                  }`}
-                >
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
-        </motion.div>
-
-        {/* MagicBento Grid Component with ALL Original Effects & Animations Preserved */}
-        <motion.div
-          initial={{ opacity: 0, y: 32, scale: 0.96 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <MagicBento
-            textAutoHide={true}
-            enableStars={true}
-            enableSpotlight={true}
-            enableBorderGlow={true}
-            enableTilt={true}
-            enableMagnetism={true}
-            clickEffect={true}
-            spotlightRadius={300}
-            particleCount={12}
-            glowColor="255, 45, 45"
-            cards={bentoCards}
-          />
         </motion.div>
       </div>
 
-      {/* Interactive Dynamic Project Detail Modal */}
+      {/* Full-Width Continuous Right-to-Left Looping Grid Track */}
+      <div
+        aria-label="Technical Stack Looping Carousel"
+        aria-roledescription="carousel"
+        className={`relative mt-10 w-full overflow-hidden ${styles.viewport}`}
+      >
+        {/* Subtle left/right edge fade masks */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-20 bg-gradient-to-r from-[#0E0D0C] to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-20 bg-gradient-to-l from-[#0E0D0C] to-transparent" />
+
+        <div
+          className={`${styles.track} ${isTrackPaused ? styles.trackPaused : ""
+            } ${prefersReducedMotion
+              ? "max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+              : "gap-6 px-3 py-2"
+            }`}
+        >
+          {loopItems.map(({ card, idx, duplicate }) => {
+            const Icon = card.icon;
+            const isFilled = card.variant === "filled";
+            const cardBg = isFilled ? "bg-[#221B1B]" : "bg-[#1A1817]";
+            const tagBg = isFilled ? "bg-[#1A1817]" : "bg-[#221B1B]";
+            const eyebrowColorClass =
+              card.eyebrowColor === "emerald"
+                ? "text-[#4edea3]"
+                : "text-[#FF5533]";
+
+            return (
+              <motion.button
+                key={`${card.id}-${duplicate ? "dup" : "orig"}`}
+                type="button"
+                aria-hidden={duplicate || undefined}
+                tabIndex={duplicate ? -1 : 0}
+                onClick={() => setExpandedCardIndex(idx)}
+                whileHover={{ y: -6, scale: 1.01 }}
+                whileTap={{ scale: 0.985 }}
+                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                className={`${prefersReducedMotion
+                    ? "w-full"
+                    : "w-[310px] sm:w-[370px] lg:w-[410px] shrink-0"
+                  } text-left group flex flex-col justify-between gap-6 p-7 rounded-xl ${cardBg} border border-[#32302F] hover:border-[#FF2D2D] hover:shadow-[0_18px_45px_rgba(169,14,2,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFBD4] transition-colors duration-150 cursor-pointer`}
+              >
+                <div className="flex flex-col gap-5 w-full">
+                  <header className="flex items-start justify-between gap-4 w-full">
+                    <div className="flex flex-col gap-1">
+                      <span
+                        className={`font-mono text-xs ${eyebrowColorClass} uppercase tracking-wider font-medium`}
+                      >
+                        {card.indexLabel} · {card.eyebrow}
+                      </span>
+                      <h3
+                        className="text-xl sm:text-2xl font-semibold text-[#FFFBD4] group-hover:text-white transition-colors"
+                        style={{ fontFamily: "Playfair Display, serif" }}
+                      >
+                        {card.title}
+                      </h3>
+                    </div>
+                    <Icon
+                      className={`w-5 h-5 shrink-0 ${card.iconColorClass}`}
+                      aria-hidden={true}
+                    />
+                  </header>
+
+                  <p className="text-sm text-[#D4D0CD] leading-relaxed font-editorial-body line-clamp-3">
+                    {card.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-2">
+                    {card.tags.map((tag) => (
+                      <span
+                        key={tag.label}
+                        className={`font-mono text-xs font-medium px-3 py-1.5 rounded border ${tag.highlighted
+                            ? "bg-[#400100] text-[#FFDAD4] border-[#A90E02]"
+                            : `${tagBg} text-[#FFFBD4] border-[#32302F]`
+                          }`}
+                      >
+                        {tag.label}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <footer className="w-full pt-4 border-t border-[#32302F] flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs text-[#B0ACAA]">
+                    {card.footerLeft}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#FF5533] group-hover:text-[#FFFBD4] transition-colors">
+                    <span>Tap to expand</span>
+                    <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  </span>
+                </footer>
+              </motion.button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Expanded Information Overlay on Card Tap */}
       <AnimatePresence>
-        {activeProject && (
-          <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 md:p-10">
-            {/* Backdrop Blur Overlay */}
+        {expandedCard && expandedCardIndex !== null && (
+          <div
+            className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 md:p-10"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="expanded-stack-title"
+          >
+            {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => setActiveProject(null)}
-              className="absolute inset-0 bg-black/85 backdrop-blur-xl cursor-pointer"
+              onClick={() => setExpandedCardIndex(null)}
+              className="fixed inset-0 bg-black/80 backdrop-blur-md"
             />
 
-            {/* Modal Dialog Card */}
+            {/* Expanded Card Panel */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.92, y: 30 }}
+              key={expandedCard.id}
+              initial={{ opacity: 0, scale: 0.94, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.92, y: 30 }}
-              transition={{ type: "spring", stiffness: 300, damping: 25 }}
-              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-[#1A1817] border border-white/15 rounded-[4px] shadow-[0_25px_70px_rgba(0,0,0,0.9)] z-10 scrollbar-thin"
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="relative z-10 w-full max-w-2xl rounded-2xl bg-[#1A1817] border border-[#A90E02]/60 shadow-[0_25px_70px_rgba(0,0,0,0.75)] p-6 sm:p-10 text-[#E5E2E3] max-h-[88vh] overflow-y-auto"
             >
-              {/* Close Button */}
-              <button
-                onClick={() => setActiveProject(null)}
-                className="absolute top-4 right-4 z-30 p-2.5 bg-[#0E0D0C]/80 text-[#8C8C8C] hover:text-[#FF2D2D] hover:bg-[#0E0D0C] border border-white/10 transition-all rounded-full cursor-pointer"
-                aria-label="Close Project Specs"
-              >
-                <X className="w-5 h-5" />
-              </button>
+              {/* Header */}
+              <div className="flex items-start justify-between gap-4 pb-6 border-b border-[#32302F]">
+                <div className="flex flex-col gap-1.5">
+                  <div className="flex items-center gap-2">
+                    <Sparkles
+                      className="w-3.5 h-3.5 text-[#FF2D2D]"
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs uppercase tracking-wider text-[#4edea3]">
+                      {expandedCard.indexLabel} / 0{STACK_CARDS.length} ·{" "}
+                      {expandedCard.eyebrow}
+                    </span>
+                  </div>
+                  <h3
+                    id="expanded-stack-title"
+                    className="text-2xl sm:text-3xl font-bold text-[#FFFBD4]"
+                    style={{ fontFamily: "Playfair Display, serif" }}
+                  >
+                    {expandedCard.title}
+                  </h3>
+                </div>
 
-              {/* Hero Banner Image */}
-              <div className="relative aspect-[21/9] w-full overflow-hidden bg-[#0E0D0C]">
-                <img
-                  src={activeProject.image}
-                  alt={activeProject.title}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1A1817] via-[#1A1817]/40 to-transparent" />
+                <button
+                  type="button"
+                  aria-label="Close expanded details"
+                  onClick={() => setExpandedCardIndex(null)}
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#221B1B] text-[#FFFBD4] border border-[#32302F] hover:border-[#FF2D2D] hover:bg-[#A90E02] hover:text-white transition-colors cursor-pointer shrink-0"
+                >
+                  <X className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
 
-                {/* Category & Status Pill */}
-                <div className="absolute top-6 left-6 flex items-center gap-3 z-20">
-                  <span className="px-3.5 py-1 text-[11px] font-mono uppercase tracking-widest bg-[#0E0D0C]/90 text-[#FF2D2D] border border-[#FF2D2D]/40 font-bold backdrop-blur-md">
-                    {activeProject.label}
-                  </span>
-                  <span className="px-3.5 py-1 text-[11px] font-mono uppercase tracking-widest bg-[#0E0D0C]/80 text-[#FFFBD4] border border-white/10 backdrop-blur-md hidden sm:inline-block">
-                    ● {activeProject.status}
-                  </span>
+              {/* Expanded Body */}
+              <div className="py-6 flex flex-col gap-6">
+                <p className="text-base text-[#D4D0CD] leading-relaxed font-editorial-body">
+                  {expandedCard.expandedSummary}
+                </p>
+
+                <div>
+                  <h4 className="font-mono text-xs uppercase tracking-widest text-[#FF5533] mb-3 font-semibold">
+                    Key Capabilities &amp; Architecture
+                  </h4>
+                  <ul className="space-y-2.5">
+                    {expandedCard.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2.5 text-sm text-[#E5E2E3] leading-relaxed"
+                      >
+                        <CheckCircle2
+                          className="w-4 h-4 text-[#4edea3] shrink-0 mt-0.5"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <h4 className="font-mono text-xs uppercase tracking-widest text-[#B0ACAA] mb-3 font-semibold">
+                    Technologies &amp; Topics ({expandedCard.tags.length})
+                  </h4>
+                  <div className="flex flex-wrap gap-2">
+                    {expandedCard.tags.map((tag) => (
+                      <span
+                        key={tag.label}
+                        className={`font-mono text-xs font-medium px-3.5 py-2 rounded border ${tag.highlighted
+                            ? "bg-[#400100] text-[#FFDAD4] border-[#A90E02]"
+                            : "bg-[#221B1B] text-[#FFFBD4] border-[#32302F]"
+                          }`}
+                      >
+                        {tag.label}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              {/* Modal Body */}
-              <div className="p-6 sm:p-10 space-y-8">
-                {/* Title & Description */}
-                <div>
-                  <h3
-                    className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight uppercase mb-3"
-                    style={{ fontFamily: "Syne, sans-serif" }}
+              {/* Footer Navigation Between Cards */}
+              <div className="pt-5 border-t border-[#32302F] flex items-center justify-between gap-4">
+                <span className="font-mono text-xs text-[#B0ACAA]">
+                  {expandedCard.footerLeft} · {expandedCard.footerRight}
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    aria-label="Previous card"
+                    onClick={() =>
+                      setExpandedCardIndex(
+                        (expandedCardIndex - 1 + STACK_CARDS.length) %
+                        STACK_CARDS.length
+                      )
+                    }
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#221B1B] text-[#FFFBD4] border border-[#32302F] hover:border-[#FF2D2D] font-mono text-xs cursor-pointer transition-colors"
                   >
-                    {activeProject.title}
-                  </h3>
-                  <p className="text-[#D4D0CD] text-base sm:text-lg leading-relaxed">
-                    {activeProject.description}
-                  </p>
-                </div>
-
-                {/* Problem & Impact Statement */}
-                <div className="bg-[#0E0D0C]/70 border-l-2 border-[#FF2D2D] p-5">
-                  <h4 className="text-xs font-mono uppercase tracking-widest text-[#FF2D2D] mb-2 font-bold flex items-center gap-2">
-                    <Sparkles className="w-4 h-4" /> Core Problem &amp; Business Objective
-                  </h4>
-                  <p className="text-sm text-[#D4D0CD] leading-relaxed">
-                    {activeProject.problem}
-                  </p>
-                </div>
-
-                {/* Key Features List */}
-                <div>
-                  <h4 className="text-xs font-mono uppercase tracking-widest text-[#FFFBD4] mb-4 font-bold">
-                    Key Features &amp; Capabilities
-                  </h4>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {activeProject.features.map((feat, idx) => (
-                      <div key={idx} className="flex items-start gap-3 bg-[#0E0D0C]/40 p-3 border border-white/5">
-                        <CheckCircle2 className="w-4 h-4 text-[#FF2D2D] shrink-0 mt-0.5" />
-                        <span className="text-xs text-[#D4D0CD] leading-normal">{feat}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Interactive Tech Stack */}
-                <div>
-                  <h4 className="text-xs font-mono uppercase tracking-widest text-[#FFFBD4] mb-3 font-bold">
-                    Technologies &amp; Architecture
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {activeProject.technologies.map((tech) => (
-                      <motion.span
-                        key={tech}
-                        whileHover={{ scale: 1.08 }}
-                        className="px-3.5 py-1.5 text-xs font-mono bg-[#0E0D0C] text-[#FFFBD4] border border-white/10 hover:border-[#FF2D2D] hover:bg-[#FF2D2D]/10 transition-all cursor-default"
-                      >
-                        {tech}
-                      </motion.span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Engineering Trade-offs */}
-                <div className="bg-[#0E0D0C]/40 p-5 border border-white/5">
-                  <h4 className="text-xs font-mono uppercase tracking-widest text-[#FF2D2D] mb-2 font-bold">
-                    Engineering Trade-offs &amp; Rationale
-                  </h4>
-                  <p className="text-sm text-[#8C8C8C] leading-relaxed italic">
-                    &ldquo;{activeProject.tradeoffs}&rdquo;
-                  </p>
-                </div>
-
-                {/* Action Links */}
-                <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-white/10">
-                  {activeProject.liveUrl && (
-                    <a
-                      href={activeProject.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="px-6 py-3 bg-[#A90E02] text-[#FFFBD4] text-xs font-mono uppercase tracking-widest font-bold hover:bg-[#FF2D2D] transition-colors flex items-center gap-2 shadow-lg"
-                    >
-                      <span>Explore Live Demo</span>
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
-                  )}
-                  {activeProject.githubUrl && (
-                    <a
-                      href={activeProject.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="px-6 py-3 bg-[#0E0D0C] text-white text-xs font-mono uppercase tracking-widest font-bold border border-white/30 hover:border-white transition-colors flex items-center gap-2 shadow-lg"
-                    >
-                      <GithubIcon size={16} />
-                      <span>Source Repository</span>
-                    </a>
-                  )}
+                    <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Prev</span>
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next card"
+                    onClick={() =>
+                      setExpandedCardIndex(
+                        (expandedCardIndex + 1) % STACK_CARDS.length
+                      )
+                    }
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#221B1B] text-[#FFFBD4] border border-[#32302F] hover:border-[#FF2D2D] font-mono text-xs cursor-pointer transition-colors"
+                  >
+                    <span>Next</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
                 </div>
               </div>
             </motion.div>
